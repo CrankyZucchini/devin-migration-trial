@@ -1,0 +1,7 @@
+asset_type_code,asset_desc,asset_class
+VEH,Passenger vehicle,VEHICLE
+TRK,Truck,VEHICLE
+EXC,Excavator,CONSTRUCTION
+MED,Medical equipment,HEALTH
+AGR,Tractor,AGRI
+ITE,IT equipment,TECH

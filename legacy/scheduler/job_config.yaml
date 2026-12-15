@@ -1,0 +1,11 @@
+# Kestrel Leasing (fictional) - legacy scheduler job
+job: cz_lease_snapshot_monthly
+schedule: "0 6 2 * *"          # 06:00 on the 2nd of each month
+params:
+  month_end: last_day_of_previous_month   # YYYY-MM-DD
+steps:
+  - name: build_snapshot
+    sql: legacy/redshift/cz_lease_snapshot.sql
+  - name: export_csv
+    sql: legacy/redshift/unload_lease_snapshot.sql
+    depends_on: [build_snapshot]

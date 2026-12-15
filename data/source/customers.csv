@@ -1,0 +1,12 @@
+customer_id,customer_name,segment,state,eff_from,eff_to,is_current
+C001,Bluegum Cafe Pty Ltd,SME,VIC,2024-01-01,,Y
+C002,Harbour Logistics,CORP,NSW,2023-06-01,2026-11-10,N
+C002,Harbour Logistics,MIDMKT,NSW,2026-11-10,9999-12-31,Y
+C003,Ridgeline Builders,SME,QLD,2025-02-01,9999-12-31,Y
+C004,Tallow and Co,SME,VIC,2024-05-01,2026-10-31,N
+C004,Tallow and Co,SME,TAS,2026-10-31,,Y
+C005,Wattle Farms,AGRI,SA,2022-09-01,9999-12-31,Y
+C006,Pinnacle Dental,SME,WA,2025-07-01,9999-12-31,Y
+C007,Southern Cross Freight,CORP,VIC,2021-03-01,9999-12-31,Y
+C008,Marlin Marine Charters,SME,QLD,2026-11-15,9999-12-31,Y
+C009,Ironbark Site Services,CORP,WA,2020-01-01,9999-12-31,Y

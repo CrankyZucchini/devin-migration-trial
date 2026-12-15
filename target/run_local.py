@@ -26,9 +26,9 @@ from write_csv import write_csv  # noqa: E402
 def build_spark(warehouse_dir):
     from delta import configure_spark_with_delta_pip
 
-    # The local session catalog is in-memory, so start from an empty warehouse each run.
+    # The local session catalog is in-memory, so start from empty table storage each run.
     warehouse_dir = Path(warehouse_dir).resolve()
-    shutil.rmtree(warehouse_dir, ignore_errors=True)
+    shutil.rmtree(warehouse_dir / "warehouse", ignore_errors=True)
     builder = (
         SparkSession.builder.master("local[1]")
         .appName("kestrel-lease-snapshot-local")

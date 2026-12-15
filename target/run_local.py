@@ -7,6 +7,8 @@ Local Spark has no Unity Catalog, so the `kestrel.` catalog prefix is dropped an
 `kestrel.<schema>.<table>` runs as `<schema>.<table>` in the session catalog.
 """
 import argparse
+import calendar
+import datetime as dt
 import re
 import shutil
 import sys
@@ -94,9 +96,16 @@ def run_pipeline(spark, month_ends, out_dir):
     return [export(spark, m, out_dir) for m in month_ends]
 
 
+def month_end_arg(value):
+    d = dt.date.fromisoformat(value)
+    if d.day != calendar.monthrange(d.year, d.month)[1]:
+        raise argparse.ArgumentTypeError(f"{value} is not the last day of its month")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--month-end", action="append", required=True)
+    parser.add_argument("--month-end", action="append", required=True, type=month_end_arg)
     parser.add_argument("--out", default=str(REPO_DIR / "out"))
     parser.add_argument("--warehouse", default=str(REPO_DIR / ".local_spark"))
     args = parser.parse_args()
